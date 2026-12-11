@@ -7,14 +7,6 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: false,
   partialPrefetching: false,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
   output: "export",
   basePath: "/sort-algorithm-visualizer",
   images: {

@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { BtnProps, ControlButtonsProps } from "@/lib/algorithms/types"
+import { Button } from "@/components/ui/button";
+import { BtnProps, ControlButtonsProps } from "@/lib/algorithms/types";
 
 export function ControlButtons(props: ControlButtonsProps) {
   const buttons: BtnProps[] = [
@@ -16,7 +16,7 @@ export function ControlButtons(props: ControlButtonsProps) {
     { key: "reverse", label: "Reverse", onClick: props.onReverse },
     { key: "valley", label: "Valley", onClick: props.onValley },
     { key: "mountain", label: "Mountain", onClick: props.onMountain },
-  ]
+  ];
 
   return (
     <div className="grid grid-cols-3 gap-2">
@@ -26,5 +26,5 @@ export function ControlButtons(props: ControlButtonsProps) {
         </Button>
       ))}
     </div>
-  )
+  );
 }

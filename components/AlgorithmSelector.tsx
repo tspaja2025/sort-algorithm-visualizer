@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { Input } from "@/components/ui/input"
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -8,37 +8,37 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { algorithms } from "@/lib/algorithms"
-import type { Algorithm } from "@/lib/algorithms/types"
-import { useMemo, useState, Fragment } from "react"
+} from "@/components/ui/select";
+import { algorithms } from "@/lib/algorithms";
+import type { Algorithm } from "@/lib/algorithms/types";
+import { useMemo, useState, Fragment } from "react";
 
 interface AlgorithmSelectorProps {
-  selectAlgorithmAction: (algo: Algorithm) => void
-  selectedAlgorithm: Algorithm | null
+  selectAlgorithmAction: (algo: Algorithm) => void;
+  selectedAlgorithm: Algorithm | null;
 }
 
 export function AlgorithmSelector({
   selectAlgorithmAction,
   selectedAlgorithm,
 }: AlgorithmSelectorProps) {
-  const [search, setSearch] = useState("")
+  const [search, setSearch] = useState("");
 
-  const allAlgorithms = useMemo(() => algorithms.flat(), [])
+  const allAlgorithms = useMemo(() => algorithms.flat(), []);
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase()
-    if (!q) return algorithms
+    const q = search.trim().toLowerCase();
+    if (!q) return algorithms;
     return algorithms
       .map((g) => g.filter((a) => a.name.toLowerCase().includes(q)))
-      .filter((g) => g.length > 0)
-  }, [search])
+      .filter((g) => g.length > 0);
+  }, [search]);
 
   return (
     <Select
       value={selectedAlgorithm?.name ?? ""}
       onValueChange={(v) => {
-        const algo = allAlgorithms.find((a) => a.name === v)
-        if (algo) selectAlgorithmAction(algo)
+        const algo = allAlgorithms.find((a) => a.name === v);
+        if (algo) selectAlgorithmAction(algo);
       }}
     >
       <SelectTrigger>
@@ -64,5 +64,5 @@ export function AlgorithmSelector({
         ))}
       </SelectContent>
     </Select>
-  )
+  );
 }

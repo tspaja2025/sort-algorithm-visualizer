@@ -1,17 +1,17 @@
-"use client"
+"use client";
 
-import { Label } from "@/components/ui/label"
-import { Slider } from "@/components/ui/slider"
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
 
 export interface RangeControlProps {
-  label: string
-  value: number
-  onChange: (n: number) => void
-  min: number
-  max: number
-  step?: number
-  disabled?: boolean
-  displayValue?: string | number
+  label: string;
+  value: number;
+  onChange: (n: number) => void;
+  min: number;
+  max: number;
+  step?: number;
+  disabled?: boolean;
+  displayValue?: string | number;
 }
 
 export function RangeControl({
@@ -39,5 +39,5 @@ export function RangeControl({
         onValueChange={(v) => onChange(v[0])}
       />
     </div>
-  )
+  );
 }

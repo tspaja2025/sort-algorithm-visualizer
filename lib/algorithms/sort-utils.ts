@@ -13,44 +13,42 @@ export const CONFIG = {
     { max: 90, factor: 3 },
     { max: Infinity, factor: 5 },
   ],
-} as const
+} as const;
 
 export const clamp = (n: number, min: number, max: number) =>
-  Math.min(Math.max(n, min), max)
+  Math.min(Math.max(n, min), max);
 
 export const generateArray = (size: number) =>
-  Array.from({ length: size }, (_, i) => i + 1)
+  Array.from({ length: size }, (_, i) => i + 1);
 
 export const shuffle = <T>(arr: T[]): T[] => {
-  const a = [...arr]
+  const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  return a
-}
+  return a;
+};
 
 export const slugify = (name: string) =>
-  name.toLowerCase().replace(/\s+/g, "-")
+  name.toLowerCase().replace(/\s+/g, "-");
 
 export const computeRealDelay = (delay: number): number => {
-  const d = clamp(delay, CONFIG.limits.minDelay, CONFIG.limits.maxDelay)
-  const match = CONFIG.delayFactors.find((f) => d <= f.max)
-  if (!match) return d
-  const { factor } = match
-  const precise = "precise" in match ? match.precise : false
-  return precise
-    ? Math.round(d * factor * 10) / 10
-    : Math.round(d * factor)
-}
+  const d = clamp(delay, CONFIG.limits.minDelay, CONFIG.limits.maxDelay);
+  const match = CONFIG.delayFactors.find((f) => d <= f.max);
+  if (!match) return d;
+  const { factor } = match;
+  const precise = "precise" in match ? match.precise : false;
+  return precise ? Math.round(d * factor * 10) / 10 : Math.round(d * factor);
+};
 
 /**
  * How many generator steps to run per animation frame.
  * delay 0 → many; delay 100 → 1.
  */
 export const stepsPerFrame = (delay: number): number => {
-  const d = clamp(delay, CONFIG.limits.minDelay, CONFIG.limits.maxDelay)
-  if (d >= 50) return 1
+  const d = clamp(delay, CONFIG.limits.minDelay, CONFIG.limits.maxDelay);
+  if (d >= 50) return 1;
   // 0 → 200 steps/frame, 49 → ~1 step/frame
-  return Math.max(1, Math.round(200 * Math.pow(1 - d / 50, 3)))
-}
+  return Math.max(1, Math.round(200 * Math.pow(1 - d / 50, 3)));
+};
