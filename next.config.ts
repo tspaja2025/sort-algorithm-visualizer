@@ -1,16 +1,26 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   /* config options here */
+  experimental: {
+    agentFeedback: true,
+  },
+  cacheComponents: false,
+  partialPrefetching: false,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
   output: "export",
-  trailingSlash: true,
+  basePath: "/sort-algorithm-visualizer",
   images: {
     unoptimized: true,
   },
-  basePath:
-    process.env.NODE_ENV === "production" ? "/sort-algorithm-visualizer" : "",
-  assetPrefix:
-    process.env.NODE_ENV === "production" ? "/sort-algorithm-visualizer/" : "",
+  trailingSlash: true,
 };
 
-export default nextConfig;
+export default nextConfig
