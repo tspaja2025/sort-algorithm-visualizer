@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy Next.js site to Pages
 
 on:
   push:
@@ -20,28 +20,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v2
-        with:
-          version: 8
-          
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          cache: 'pnpm'
-          
+          node-version: "26"
       - name: Install dependencies
-        run: pnpm install --ignore-workspace
-        
+        run: npm ci
       - name: Build with Next.js
-        run: pnpm run build
-        
+        run: npx next build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
+          run: touch ./out/.nojekyll
+
 
   deploy:
     environment:
