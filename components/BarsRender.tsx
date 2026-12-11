@@ -4,21 +4,23 @@ import { CONFIG } from "@/lib/algorithms/sort-utils";
 import { BarsRenderProps, ColorScheme } from "@/lib/algorithms/types";
 import { useEffect, useRef } from "react";
 
+const LIGHT: ColorScheme = {
+  accessed: "#f87171",
+  sorted: "#34d399",
+  default: "#cbd5e1",
+  grid: "#e5e7eb",
+}
+
+const DARK: ColorScheme = {
+  accessed: "#f43f5e",
+  sorted: "#10b981",
+  default: "#1e293b",
+  grid: "#374151",
+}
+
 function readColors(): ColorScheme {
-  const isDark = document.documentElement.classList.contains("dark");
-  return isDark
-    ? {
-        accessed: "#f43f5e",
-        sorted: "#10b981",
-        default: "#1e293b",
-        grid: "#374151",
-      }
-    : {
-        accessed: "#f87171",
-        sorted: "#34d399",
-        default: "#cbd5e1",
-        grid: "#e5e7eb",
-      };
+  if (typeof document === "undefined") return LIGHT
+  return document.documentElement.classList.contains("dark") ? DARK : LIGHT
 }
 
 export function BarsRender({

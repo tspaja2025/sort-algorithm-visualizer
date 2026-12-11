@@ -36,7 +36,10 @@ export function RangeControl({
         step={step}
         disabled={disabled}
         value={[value]}
-        onValueChange={(v) => onChange(v[0])}
+        onValueChange={(v) => {
+          const nextValue = Array.isArray(v) ? v[0] : v;
+            onChange(nextValue);
+        }}
       />
     </div>
   );
